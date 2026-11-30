@@ -1,2 +1,6 @@
 species	assembly_accession	assembly_version	source	download_date
 Solanum lycopersicum	GCF_036512215.1	SLM_r2.1	NCBI	2026-11-30
+Solanum tuberosum	GCF_000226075.1	SolTub_3.0	NCBI	2026-11-30
+Capsicum annuum	GCF_002878395.1	UCD10Xv1.1	NCBI	2026-11-30
+Nicotiana benthamiana	GCA_034376525.1	ASM3437652v1	NCBI	2026-11-30
+Solanum pennellii	GCF_001406875.1	SPENNV200	NCBI	2026-11-30
