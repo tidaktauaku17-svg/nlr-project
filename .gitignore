@@ -1,0 +1,15 @@
+data/raw/
+data/proteomes/
+results/orthofinder/
+*.zip
+*.aln.fa
+.snakemake/
+results/nbarc/
+results/*.ckp.gz
+results/*.mldist
+results/*.bionj
+results/nbarc_quick.*
+results/nbarc_tree.*
+results/nbarc_dedup.fa
+results/nbarc_clean.fa
+results/*.log

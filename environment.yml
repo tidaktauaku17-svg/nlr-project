@@ -1,0 +1,13 @@
+name: nlr
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - seqkit
+  - orthofinder
+  - mafft
+  - trimal
+  - hmmer
+  - iqtree
+  - ncbi-datasets-cli
+prefix: /home/m_s_i/miniforge3/envs/nlr
