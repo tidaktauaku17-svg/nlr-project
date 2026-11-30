@@ -1,0 +1,6 @@
+species	NLRs_mapped	NLRs_unmapped	clusters	NLRs_in_clusters	singletons	largest_cluster	pct_clustered
+tomato	177	0	33	110	67	9	62.1
+potato	330	0	69	239	91	15	72.4
+pepper	397	0	56	196	201	12	49.4
+pennellii	140	0	25	75	65	8	53.6
+attenuata	136	0	18	44	92	5	32.4
