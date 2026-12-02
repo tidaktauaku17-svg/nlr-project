@@ -78,3 +78,9 @@ Large data files are not in the repository; they are regenerated from the access
 ## Tools
 
 HMMER, MAFFT, trimAl, FastTree, OrthoFinder (Emms et al. 2026, Nature Methods 23:1327-1333), NCBI Datasets, seqkit, iTOL.
+
+## Comparison with published surveys
+
+Published Solanaceae surveys report more NLRs than this pipeline. Seo et al. (2016, Front. Plant Sci. 7:1205, doi:10.3389/fpls.2016.01205) found 267 (tomato), 443 (potato) and 755 (pepper) intact NLR-encoding genes, and a tomato-specific study (PMC9760929) reported 321 tomato NLRs, 211 with full-length domains. Here, annotated proteins gave 177, 330 and 397 NB-ARC proteins: roughly 55-66% of the published tomato figures, about 75% for potato and 53-58% for pepper. The species ranking (pepper > potato > tomato) is the same.
+
+The gap probably comes in part from the method. This pipeline screens only proteins already annotated in NCBI RefSeq, whereas the published studies also searched genome sequence for NB-encoding regions, which can recover unannotated NLRs. The studies also apply different filters for intact versus partial genes. Counts here are therefore likely lower bounds on the NLR repertoire and are comparable across species only because one method was applied to all of them.
