@@ -1,0 +1,21 @@
+2026-12-02 19:52:43 : Started OrthoFinder version 3.2
+Command Line: /home/m_s_i/miniforge3/envs/nlr/bin/orthofinder -f data/nlr_only -og -t 8 -a 4 -o results/orthofinder_nlr
+
+Search program: diamond
+MSA program: famsa
+Tree program: fasttree
+Scoring matrix: BLOSUM62
+Gap extend: 1
+Gap open: 11
+
+WorkingDirectory_Base: /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/
+
+Species used: 
+0: attenuata.faa
+1: pennellii.faa
+2: pepper.faa
+3: potato.faa
+4: tomato.faa
+
+FN_Orthogroups: /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/clusters_OrthoFinder_I1.2.txt_id_pairs.txt
+2026-12-02 19:53:19 : OrthoFinder run completed

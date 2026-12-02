@@ -1,0 +1,52 @@
+2026-12-02 19:52:43 : Starting OrthoFinder v3.2
+8 thread(s) for highly parallel tasks (BLAST searches etc.)
+4 thread(s) for OrthoFinder algorithm
+
+OrthoFinder version 3.2 Copyright (C) 2014 David Emms
+
+Results directory:
+    /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/
+
+2026-12-02 19:52:43 : Checking required programs are installed
+2026-12-02 19:52:43 : Dividing up work for BLAST for parallel processing
+2026-12-02 19:52:44 : [Sequence search] Started
+2026-12-02 19:52:44 : Running diamond all-versus-all
+2026-12-02 19:52:44 : This may take some time...
+2026-12-02 19:52:56 : Search completed: Blast4_2.txt.gz (87059 bytes)
+2026-12-02 19:52:56 : Search completed: Blast4_3.txt.gz (89562 bytes)
+2026-12-02 19:52:57 : Search completed: Blast3_4.txt.gz (164547 bytes)
+2026-12-02 19:52:58 : Search completed: Blast2_4.txt.gz (198249 bytes)
+2026-12-02 19:53:01 : Search completed: Blast3_2.txt.gz (164384 bytes)
+2026-12-02 19:53:03 : Search completed: Blast2_3.txt.gz (202181 bytes)
+2026-12-02 19:53:04 : Search completed: Blast3_3.txt.gz (163312 bytes)
+2026-12-02 19:53:05 : Search completed: Blast1_2.txt.gz (68867 bytes)
+2026-12-02 19:53:06 : Search completed: Blast0_2.txt.gz (67390 bytes)
+2026-12-02 19:53:08 : Search completed: Blast2_0.txt.gz (204418 bytes)
+2026-12-02 19:53:08 : Search completed: Blast2_1.txt.gz (202573 bytes)
+2026-12-02 19:53:08 : Search completed: Blast2_2.txt.gz (188983 bytes)
+2026-12-02 19:53:12 : Search completed: Blast0_3.txt.gz (68829 bytes)
+2026-12-02 19:53:12 : Search completed: Blast3_1.txt.gz (168233 bytes)
+2026-12-02 19:53:12 : Search completed: Blast1_3.txt.gz (71116 bytes)
+2026-12-02 19:53:13 : Search completed: Blast3_0.txt.gz (169360 bytes)
+2026-12-02 19:53:14 : Search completed: Blast4_0.txt.gz (90630 bytes)
+2026-12-02 19:53:15 : Search completed: Blast4_4.txt.gz (86461 bytes)
+2026-12-02 19:53:15 : Search completed: Blast4_1.txt.gz (89589 bytes)
+2026-12-02 19:53:16 : Search completed: Blast1_4.txt.gz (69606 bytes)
+2026-12-02 19:53:17 : Search completed: Blast0_4.txt.gz (67638 bytes)
+2026-12-02 19:53:17 : Search completed: Blast1_0.txt.gz (71874 bytes)
+2026-12-02 19:53:17 : Search completed: Blast0_1.txt.gz (69406 bytes)
+2026-12-02 19:53:18 : Search completed: Blast1_1.txt.gz (69751 bytes)
+2026-12-02 19:53:19 : Search completed: Blast0_0.txt.gz (68795 bytes)
+2026-12-02 19:53:19 : Done all-versus-all sequence search
+2026-12-02 19:53:19 : [Sequence search] Completed
+2026-12-02 19:53:19 : [Infer orthogroups] Started
+2026-12-02 19:53:19 : Running OrthoFinder algorithm
+2026-12-02 19:53:19 : Initial processing of each species
+2026-12-02 19:53:19 : Connected putative homologues
+2026-12-02 19:53:19 : Ran MCL
+2026-12-02 19:53:19 : Writing orthogroups to file
+2026-12-02 19:53:19 : Done orthogroups
+2026-12-02 19:53:19 : [Infer orthogroups] Completed
+2026-12-02 19:53:19 : [Process output files] Started
+2026-12-02 19:53:19 : [Process output files] Completed
+2026-12-02 19:53:19 : OrthoFinder run completed in 36.34 seconds

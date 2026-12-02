@@ -1,0 +1,5 @@
+0: attenuata.longest.faa
+1: pennellii.longest.faa
+2: pepper.longest.faa
+3: potato.longest.faa
+4: tomato.longest.faa

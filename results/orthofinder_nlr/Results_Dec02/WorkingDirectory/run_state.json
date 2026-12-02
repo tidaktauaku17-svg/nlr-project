@@ -1,0 +1,145 @@
+{
+  "commands": {
+    "diamond blastp": {
+      "command": "/home/m_s_i/miniforge3/envs/nlr/bin/diamond blastp --ignore-warnings -d /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/diamondDBSpecies2 -q /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/Species2.fa -o /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/Blast2_2.txt --matrix BLOSUM62 --gapopen 11 --gapextend 1 --more-sensitive -p 1 --quiet -e 0.001 --compress 1",
+      "invocation": 1,
+      "program": "/home/m_s_i/miniforge3/envs/nlr/bin/diamond",
+      "stage": "Sequence search"
+    },
+    "diamond makedb": {
+      "command": "/home/m_s_i/miniforge3/envs/nlr/bin/diamond makedb --ignore-warnings --in /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/Species0.fa -d /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/diamondDBSpecies0",
+      "invocation": 1,
+      "program": "/home/m_s_i/miniforge3/envs/nlr/bin/diamond",
+      "stage": "Create search databases"
+    },
+    "mcl": {
+      "command": "/home/m_s_i/miniforge3/envs/nlr/bin/mcl /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/OrthoFinder_graph.txt -I 1.2 -o /home/m_s_i/nlr-project/results/orthofinder_nlr/Results_Dec02/WorkingDirectory/clusters_OrthoFinder_I1.2.txt -te 4 -V all",
+      "invocation": 1,
+      "program": "/home/m_s_i/miniforge3/envs/nlr/bin/mcl",
+      "stage": "Infer orthogroups"
+    }
+  },
+  "dirs": {
+    "base": [
+      "WorkingDirectory/"
+    ],
+    "trees": "WorkingDirectory/",
+    "working": "WorkingDirectory/"
+  },
+  "files": {
+    "orthogroups": "WorkingDirectory/clusters_OrthoFinder_I1.2.txt_id_pairs.txt"
+  },
+  "programs": {
+    "diamond": "/home/m_s_i/miniforge3/envs/nlr/bin/diamond",
+    "mcl": "/home/m_s_i/miniforge3/envs/nlr/bin/mcl"
+  },
+  "python": {
+    "executable": "/home/m_s_i/miniforge3/envs/nlr/bin/python3",
+    "orthofinder": {
+      "path": "/home/m_s_i/miniforge3/envs/nlr/bin/src/orthofinder",
+      "version": "3.2"
+    },
+    "packages": {
+      "biopython": {
+        "path": "/home/m_s_i/miniforge3/envs/nlr/lib/python3.14/site-packages/Bio",
+        "version": "1.88"
+      },
+      "ete4": {
+        "path": "/home/m_s_i/miniforge3/envs/nlr/lib/python3.14/site-packages/ete4",
+        "version": "4.4.0"
+      },
+      "numpy": {
+        "path": "/home/m_s_i/miniforge3/envs/nlr/lib/python3.14/site-packages/numpy",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "path": "/home/m_s_i/miniforge3/envs/nlr/lib/python3.14/site-packages/pandas",
+        "version": "3.1.1"
+      },
+      "rich": {
+        "path": "/home/m_s_i/miniforge3/envs/nlr/lib/python3.14/site-packages/rich",
+        "version": "15.0.0"
+      },
+      "scikit-learn": {
+        "path": "/home/m_s_i/miniforge3/envs/nlr/lib/python3.14/site-packages/sklearn",
+        "version": "1.9.1"
+      },
+      "scipy": {
+        "path": "/home/m_s_i/miniforge3/envs/nlr/lib/python3.14/site-packages/scipy",
+        "version": "1.18.1"
+      }
+    },
+    "prefix": "/home/m_s_i/miniforge3/envs/nlr",
+    "version": "3.14.0"
+  },
+  "run": {
+    "analysis": "core",
+    "invocations": [
+      {
+        "command": "orthofinder -f data/nlr_only -og -t 8 -a 4 -o results/orthofinder_nlr",
+        "directory": "/home/m_s_i/nlr-project",
+        "number": 1,
+        "started": "2026-12-02T19:52:43",
+        "version": "3.2"
+      }
+    ]
+  },
+  "settings": {
+    "dna": false,
+    "gapextend": "1",
+    "gapopen": "11",
+    "mcl_inflation": 1.2,
+    "min_seq": 4,
+    "msa_min_seq": 10,
+    "msa_program": "famsa",
+    "n_skip": 50,
+    "q_add_species_to_ids": true,
+    "q_double_blast": true,
+    "q_msa_trees": true,
+    "q_split_para_clades": false,
+    "q_trim": true,
+    "score_matrix": "BLOSUM62",
+    "search_program": "diamond",
+    "species_tree_program": null,
+    "tree_program": "fasttree",
+    "v2_scores": false
+  },
+  "species": {
+    "ids_lines": "0: attenuata.faa\n1: pennellii.faa\n2: pepper.faa\n3: potato.faa\n4: tomato.faa\n"
+  },
+  "system": {
+    "container": null,
+    "cpu": {
+      "cores": 12,
+      "cores_available": 12,
+      "model": "12th Gen Intel(R) Core(TM) i5-1235U"
+    },
+    "job": null,
+    "memory_mb": {
+      "available": 6729,
+      "limit": null,
+      "total": 7794
+    },
+    "open_files": {
+      "hard": 1048576,
+      "soft": 10240
+    },
+    "os": {
+      "distribution": {
+        "name": "Ubuntu 26.04.1 LTS",
+        "version": "26.04"
+      },
+      "libc": {
+        "name": "glibc",
+        "version": "2.43"
+      },
+      "machine": "x86_64",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "rosetta2": false,
+      "system": "Linux",
+      "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "wsl": true
+    }
+  },
+  "version": 1
+}

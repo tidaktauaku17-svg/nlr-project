@@ -1,0 +1,19 @@
+2026-11-30 20:48:50 : Started OrthoFinder version 3.2
+Command Line: /home/m_s_i/miniforge3/envs/nlr/bin/orthofinder -f data/proteomes -t 8 -a 4 -og -o results/orthofinder_og
+
+Search program: diamond
+MSA program: famsa
+Tree program: fasttree
+Scoring matrix: BLOSUM62
+Gap extend: 1
+Gap open: 11
+
+WorkingDirectory_Base: /home/m_s_i/nlr-project/results/orthofinder_og/Results_Nov30/WorkingDirectory/
+
+Species used: 
+0: attenuata.longest.faa
+1: pennellii.longest.faa
+2: pepper.longest.faa
+3: potato.longest.faa
+4: tomato.longest.faa
+
