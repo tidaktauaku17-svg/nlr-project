@@ -20,7 +20,7 @@ Full details and download dates are in `species_table.tsv`. *N. benthamiana* was
 
 1. **Retrieval:** proteomes and GFF3 annotations from NCBI Datasets; one protein per gene (longest isoform), `workflow/longest_isoform.py`.
 2. **Identification:** HMMER `hmmsearch` with the Pfam NB-ARC model (PF00931), E-value 1e-5, same cutoff for all species.
-3. **Classification:** TIR (PF01582), RPW8 (PF05659) and Rx_N (PF18052) models at E-value 1e-3. Priority: TNL (TIR) > RNL (RPW8) > CNL (Rx_N) > Other (NB-ARC only).
+3. **Classification:** TIR (PF01582) and Rx_N (PF18052) models at E-value 1e-3, and RPW8 (PF05659) at 1e-5 (a looser 1e-3 cutoff gave 5 to 17 RNL calls per species, mostly weak hits). Priority: TNL (TIR) > RNL (RPW8) > CNL (Rx_N) > Other (NB-ARC only).
 4. **Phylogeny:** NB-ARC regions extracted, aligned with MAFFT, trimmed with trimAl, tree built with FastTree (LG, gamma), displayed in iTOL.
 5. **Orthogroups:** OrthoFinder on the whole proteomes; NLRs counted per orthogroup (`workflow/count_nlr_orthogroups.py`).
 6. **Clusters:** NLRs on the same sequence with neighbours at most 200 kb apart form a cluster; one rule for all species (`workflow/clusters.py`).
@@ -31,11 +31,11 @@ NB-ARC proteins per species and class:
 
 | Species | TNL | CNL | RNL | Other | Total | Clusters | % in clusters |
 |---|---|---|---|---|---|---|---|
-| Tomato | 25 | 84 | 9 | 59 | 177 | 33 | 62.1 |
-| Potato | 58 | 137 | 17 | 118 | 330 | 69 | 72.4 |
-| Pepper | 38 | 165 | 10 | 184 | 397 | 56 | 49.4 |
-| *S. pennellii* | 21 | 64 | 6 | 49 | 140 | 25 | 53.6 |
-| *N. attenuata* | 24 | 49 | 5 | 58 | 136 | 18 | 32.4 |
+| Tomato | 25 | 90 | 3 | 59 | 177 | 33 | 62.1 |
+| Potato | 58 | 149 | 5 | 118 | 330 | 69 | 72.4 |
+| Pepper | 38 | 171 | 3 | 185 | 397 | 56 | 49.4 |
+| *S. pennellii* | 21 | 68 | 2 | 49 | 140 | 25 | 53.6 |
+| *N. attenuata* | 24 | 51 | 3 | 58 | 136 | 18 | 32.4 |
 
 ![NLR counts](figures/nlr_counts_by_class.png)
 
@@ -51,8 +51,8 @@ NB-ARC proteins per species and class:
 
 - **Annotation quality.** NLRs are often poorly annotated. Counts depend on each genome's annotation, and fragmented or split gene models can inflate counts. These results are first-pass candidates, not final NLR catalogues, and have not yet been compared with NLR-Annotator or published surveys.
 - **Genome quality differs.** Potato is a scaffold-level, older assembly (SolTub_3.0), so its cluster numbers may be underestimated and its gene counts affected by fragmentation.
-- **RNL calls are uncertain.** The RPW8 model was run with a looser cutoff (1e-3), and some RNL-labelled proteins fall in orthogroups dominated by CNLs. RNL counts should be treated as upper bounds.
-- **"Other" is large (33 to 46%).** It contains NB-ARC proteins without a detected N-terminal domain: missed CNLs, fragments or pseudogenes. It is not a distinct biological class.
+- **RNL calls rest on a short domain model.** RPW8 hits are called at E-value 1e-5; a looser 1e-3 cutoff gave 5 to 17 RNLs per species, many in CNL-dominated orthogroups, so it was tightened. Two to five RNLs per species is in line with the small RNL families reported for Solanaceae, but the calls were not independently validated.
+- **"Other" is large (33 to 47%).** It contains NB-ARC proteins without a detected N-terminal domain: missed CNLs, fragments or pseudogenes. It is not a distinct biological class.
 - **Pseudogenes and tandem duplicates** are not filtered and may inflate counts.
 - **Orthogroups are coarse.** Divergent NLRs are merged into large groups.
 - **The tree is a fast approximation.** FastTree support values are SH-like, not bootstraps.

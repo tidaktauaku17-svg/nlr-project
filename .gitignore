@@ -13,3 +13,4 @@ results/nbarc_tree.*
 results/nbarc_dedup.fa
 results/nbarc_clean.fa
 results/*.log
+*:Zone.Identifier
