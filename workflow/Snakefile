@@ -1,0 +1,139 @@
+SPECIES = {
+    "tomato": "Solanum lycopersicum",
+    "potato": "Solanum tuberosum",
+    "pepper": "Capsicum annuum",
+    "pennellii": "Solanum pennellii",
+    "attenuata": "Nicotiana attenuata",
+}
+SP = list(SPECIES)
+# domain: (Pfam model, E-value)
+DOM = {"TIR": ("PF01582", "1e-3"), "RPW8": ("PF05659", "1e-5"), "RxN": ("PF18052", "1e-3")}
+OG = "results/orthofinder_wf/Results_wf/Orthogroups"
+
+wildcard_constraints:
+    sp="|".join(SP),
+    dom="|".join(DOM),
+
+rule all:
+    input:
+        "results/nlr_counts.tsv",
+        "results/nlr_clusters.tsv",
+        "results/nbarc_fast.nwk",
+        "results/itol_class.txt",
+        "figures/nlr_counts_by_class.png",
+        "figures/orthogroup_heatmap.png",
+
+# 1. Download proteome + GFF, keep the longest isoform per gene
+rule fetch:
+    output: "data/proteomes/{sp}.longest.faa"
+    params: name=lambda w: SPECIES[w.sp]
+    shell: 'workflow/fetch_species.sh "{params.name}" {wildcards.sp}'
+
+# 2. NB-ARC search (same E-value for all species)
+rule nbarc_search:
+    input:
+        faa="data/proteomes/{sp}.longest.faa",
+        hmm="data/hmm/PF00931.hmm",
+    output:
+        domtbl="results/nbarc/{sp}.nbarc.domtbl",
+        ids="results/nbarc/{sp}.nbarc.ids",
+    threads: 4
+    shell:
+        "hmmsearch --cpu {threads} -E 1e-5 --domtblout {output.domtbl} {input.hmm} {input.faa} > /dev/null; "
+        "grep -v '^#' {output.domtbl} | awk '{{print $1}}' | sort -u > {output.ids}"
+
+rule nbarc_fasta:
+    input:
+        ids="results/nbarc/{sp}.nbarc.ids",
+        faa="data/proteomes/{sp}.longest.faa",
+    output: "results/nbarc/{sp}.nbarc.faa"
+    shell: "seqkit grep -f {input.ids} {input.faa} > {output}"
+
+# 3. N-terminal domains for classification
+rule domain_search:
+    input:
+        faa="results/nbarc/{sp}.nbarc.faa",
+        hmm=lambda w: f"data/hmm/{DOM[w.dom][0]}.hmm",
+    output: "results/nbarc/{sp}.{dom}.domtbl"
+    params: ev=lambda w: DOM[w.dom][1]
+    threads: 4
+    shell: "hmmsearch --cpu {threads} -E {params.ev} --domtblout {output} {input.hmm} {input.faa} > /dev/null"
+
+rule classify:
+    input:
+        nb="results/nbarc/{sp}.nbarc.domtbl",
+        tir="results/nbarc/{sp}.TIR.domtbl",
+        rpw8="results/nbarc/{sp}.RPW8.domtbl",
+        rxn="results/nbarc/{sp}.RxN.domtbl",
+    output:
+        classes="results/classes/{sp}.classes.tsv",
+        row="results/classes/{sp}.row.tsv",
+    shell: "python3 workflow/classify.py {wildcards.sp} > {output.row}"
+
+rule counts:
+    input: expand("results/classes/{sp}.row.tsv", sp=SP)
+    output: "results/nlr_counts.tsv"
+    shell: 'printf "species\\tTNL\\tCNL\\tRNL\\tOther\\tTotal\\n" > {output}; cat {input} >> {output}'
+
+# 4. Phylogeny of the NB-ARC regions
+rule extract_nbarc:
+    input:
+        faa=expand("results/nbarc/{sp}.nbarc.faa", sp=SP),
+        domtbl=expand("results/nbarc/{sp}.nbarc.domtbl", sp=SP),
+        classes=expand("results/classes/{sp}.classes.tsv", sp=SP),
+    output: "results/nbarc_all.fa"
+    shell: "python3 workflow/extract_nbarc.py"
+
+rule align:
+    input: "results/nbarc_all.fa"
+    output: "results/nbarc_all.aln.fa"
+    threads: 4
+    shell: "mafft --auto --thread {threads} {input} > {output}"
+
+rule trim:
+    input: "results/nbarc_all.aln.fa"
+    output: "results/nbarc_all.trim.fa"
+    shell: "trimal -gt 0.2 -in {input} -out {output}"
+
+rule tree:
+    input: "results/nbarc_all.trim.fa"
+    output: "results/nbarc_fast.nwk"
+    shell: "FastTree -lg -gamma < {input} > {output}"
+
+rule itol:
+    input: "results/nbarc_fast.nwk"
+    output: "results/itol_class.txt", "results/itol_species.txt"
+    shell: "python3 workflow/itol_files.py"
+
+# 5. Clusters (200 kb rule, same for all species)
+rule clusters:
+    input:
+        classes=expand("results/classes/{sp}.classes.tsv", sp=SP),
+        proteomes=expand("data/proteomes/{sp}.longest.faa", sp=SP),
+    output: "results/nlr_clusters.tsv"
+    shell: "python3 workflow/clusters.py"
+
+# 6. Orthogroups (-og stops before the species-tree step that ran out of memory)
+rule orthofinder:
+    input: expand("data/proteomes/{sp}.longest.faa", sp=SP)
+    output:
+        f"{OG}/MCL_Orthogroups.tsv",
+        f"{OG}/MCL_Orthogroups_UnassignedGenes.tsv",
+    threads: 8
+    shell:
+        "rm -rf results/orthofinder_wf; "
+        "orthofinder -f data/proteomes -t {threads} -a 4 -og -n wf -o results/orthofinder_wf"
+
+rule count_orthogroups:
+    input:
+        og=f"{OG}/MCL_Orthogroups.tsv",
+        classes=expand("results/classes/{sp}.classes.tsv", sp=SP),
+    output: "results/nlr_orthogroups.tsv"
+    params: og=OG
+    shell: "python3 workflow/count_nlr_orthogroups.py {params.og}"
+
+# 7. Figures
+rule figures:
+    input: "results/nlr_counts.tsv", "results/nlr_orthogroups.tsv"
+    output: "figures/nlr_counts_by_class.png", "figures/orthogroup_heatmap.png"
+    shell: "python3 workflow/make_figures.py"

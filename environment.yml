@@ -10,4 +10,7 @@ dependencies:
   - hmmer
   - iqtree
   - ncbi-datasets-cli
+  - matplotlib
+  - pandas
+  - snakemake
 prefix: /home/m_s_i/miniforge3/envs/nlr
