@@ -47,6 +47,12 @@ NB-ARC proteins per species and class:
 
 ![NB-ARC tree](figures/nbarc_tree.png)
 
+## Comparison with published surveys
+
+Published Solanaceae NLR counts vary with genome version and method. Seo et al. (2016, Front. Plant Sci. 7:1205, doi:10.3389/fpls.2016.01205) reported 267 (tomato), 443 (potato) and 755 (pepper) intact NLR-encoding genes; Qian et al. (2017, G3) reported 255, 447 and 306 NBS-encoding genes for the same species; a tomato-specific study (PMC9760929) reported 321 tomato NLRs. This pipeline found 177, 330 and 397 NB-ARC proteins. Pepper falls within the published range, while tomato and potato are below all published values. The species ranking differs between studies, so it is not used as a check.
+
+Qualitative patterns agree with the literature: CNLs outnumber TNLs in all three species, RNLs are few, and NLRs are frequently found in clusters. The undercount in tomato and potato is probably due in part to the method: this pipeline screens only proteins annotated in NCBI RefSeq, whereas published studies also searched genome sequence for NB-encoding regions, and the studies apply different filters for intact versus partial genes. Counts here should be read as lower-bound estimates of the annotated repertoire and compared across species only because one method was applied to all.
+
 ## Limitations
 
 - **Annotation quality.** NLRs are often poorly annotated. Counts depend on each genome's annotation, and fragmented or split gene models can inflate counts. These results are first-pass candidates, not final NLR catalogues, and have not yet been compared with NLR-Annotator or published surveys.
@@ -63,24 +69,13 @@ NB-ARC proteins per species and class:
 ```bash
 git clone https://github.com/tidaktauaku17-svg/nlr-project.git
 cd nlr-project
-conda env create -f environment.yml   # or recreate the environment from the commands in PROJECT_NOTES.md
+conda env create -f environment.yml
 conda activate nlr
-workflow/fetch_species.sh "Solanum lycopersicum" tomato   # repeat for each species
-workflow/classify.sh
-python3 workflow/extract_nbarc.py
-python3 workflow/clusters.py
-python3 workflow/count_nlr_orthogroups.py results/orthofinder/Results_Nov30/Orthogroups
-python3 workflow/make_figures.py
+snakemake -s workflow/Snakefile --cores 4 --rerun-triggers mtime
 ```
 
-Large data files are not in the repository; they are regenerated from the accessions in `species_table.tsv`.
+The workflow was tested on the existing outputs. A full run from an empty folder downloads the genomes from NCBI and runs OrthoFinder, which takes about an hour. If `environment.yml` fails to build, recreate the environment with the commands in `PROJECT_NOTES.md`. The Pfam model files are included in `data/hmm/`.
 
 ## Tools
 
 HMMER, MAFFT, trimAl, FastTree, OrthoFinder (Emms et al. 2026, Nature Methods 23:1327-1333), NCBI Datasets, seqkit, iTOL.
-
-## Comparison with published surveys
-
-Published Solanaceae NLR counts vary with genome version and method. Seo et al. (2016, Front. Plant Sci. 7:1205, doi:10.3389/fpls.2016.01205) reported 267 (tomato), 443 (potato) and 755 (pepper) intact NLR-encoding genes; Qian et al. (2017, G3) reported 255, 447 and 306 NBS-encoding genes for the same species; a tomato-specific study (PMC9760929) reported 321 tomato NLRs. This pipeline found 177, 330 and 397 NB-ARC proteins. Pepper falls within the published range, while tomato and potato are below all published values. The species ranking differs between studies, so it is not used as a check.
-
-Qualitative patterns agree with the literature: CNLs outnumber TNLs in all three species, RNLs are few, and NLRs are frequently found in clusters. The undercount in tomato and potato is probably due in part to the method: this pipeline screens only proteins annotated in NCBI RefSeq, whereas published studies also searched genome sequence for NB-encoding regions, and the studies apply different filters for intact versus partial genes. Counts here should be read as lower-bound estimates of the annotated repertoire and compared across species only because one method was applied to all.
